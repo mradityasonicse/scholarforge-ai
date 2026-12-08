@@ -1,55 +1,71 @@
-# ScholarForge AI - Production University Project Report Generator 🎓📄 (v2.0)
+<div align="center">
+  <img src="docs/architecture.svg" width="100%" alt="ScholarForge AI Architecture" />
+  <h1>ScholarForge AI</h1>
+  <p><strong>Automated engineering report studio generating structured technical documentation, UML/DFD diagrams, custom <code>.docx</code> templates, and PDFs from repositories.</strong></p>
 
-> **Enterprise Production-Grade Academic Report Studio**: Auto-generate complete, authentic, Turnitin-compliant university dissertation reports from GitHub repositories, local code, and screenshots with auto-generated UML & DFD diagrams, natural-language prompt editing, custom Word template injection, and dual .docx / PDF export.
-
----
-
-## 🌟 What's New in Production v2.0 (Based on User Requirements)
-
-1. **Custom College .docx Template Injection**:
-   - Students can upload their college's official Word template (`sample_format.docx`).
-   - The engine replaces placeholders (`{{PROJECT_TITLE}}`, `{{STUDENT_NAMES}}`, `{{GUIDE_NAME}}`, etc.) AND preserves the college's exact cover page, borders, and margins while injecting generated chapters!
-2. **Auto-Generated Mermaid.js Architecture & Flowcharts**:
-   - Auto-generates **High-Level System Architecture**, **DFD Level 1 (Data Flow Diagram)**, **UML Sequence Diagram**, **Database ER Diagram**, and **Process Flowcharts** directly from the project's tech stack and code!
-3. **SQLite Database Drafts & LocalStorage Auto-Save**:
-   - Every keystroke and prompt revision is automatically debounced and persisted into SQLite (`data/scholarforge.db`).
-   - "My Drafts" drawer lets students save multiple projects, switch between them, and resume work anytime without losing data.
-4. **Academic Humanized Mode (Turnitin & AI-Detector Friendly)**:
-   - Eliminates AI clichés ("In today's digital era", "delve into", "crucial", "revolutionize").
-   - Implements varied syntactic structures (short assertions mixed with compound scholarly rationale), concrete telemetry metrics (latencies in ms, O(N log N) complexities), mathematical objective functions, and realistic IEEE citations.
-5. **Production Cloud & Docker Deployment**:
-   - Containerized with multi-stage `Dockerfile` and `docker-compose.yml`.
-   - 1-Click Cloud Deployment ready for **Render** (`render.yaml`), **Railway** (`Procfile`), or AWS.
-   - Built-in `/health` monitoring endpoint.
+  <p>
+    <a href="https://project-report-generator-theta.vercel.app"><img src="https://img.shields.io/badge/Live_Studio-Vercel-0ea5e9?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Studio" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="License: MIT" /></a>
+    <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+    <img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
+    <a href="https://github.com/mradityasonicse/scholarforge-ai/stargazers"><img src="https://img.shields.io/github/stars/mradityasonicse/scholarforge-ai?style=for-the-badge&color=2563eb" alt="GitHub Stars" /></a>
+  </p>
+</div>
 
 ---
 
-## 🚀 Deployment & Launch Options
+## Live Web Studio
 
-### Option 1: One-Click Local Launch (Windows)
-Double-click:
-```bat
-start.bat
+<div align="center">
+  <a href="https://project-report-generator-theta.vercel.app">
+    <img src="docs/live-studio.png" width="100%" alt="ScholarForge AI Live Web Studio" />
+  </a>
+</div>
+
+---
+
+## Key Capabilities
+
+1. **Custom `.docx` Template Injection:** Upload an official university/organization Word template (`sample_format.docx`). Replaces placeholders (`{{PROJECT_TITLE}}`, `{{STUDENT_NAMES}}`, `{{GUIDE_NAME}}`) while preserving cover pages, borders, and margins.
+2. **Auto-Generated Mermaid Architecture & UML/DFD Diagrams:** Synthesizes High-Level System Architecture, DFD Level 1, UML Sequence, Database ER, and Process Flowcharts directly from repository structure and code.
+3. **SQLite Draft Persistence & Live Prompt Revisions:** Debounced local/SQLite drafts (`data/scholarforge.db`) with natural-language section refinement.
+4. **Dual Export Engine:** Exports formatted university `.docx` files and print-ready PDFs.
+5. **Production Cloud & Docker Deployment:** Multi-stage `Dockerfile`, `docker-compose.yml`, Vercel (`vercel.json`), Render (`render.yaml`), and Railway (`Procfile`) configs with `/health` check.
+
+---
+
+## Architecture Flow
+
+```mermaid
+flowchart LR
+    Repo["GitHub Repo / Code + .docx Template"] --> Analyzer["Code &amp; Stack Analyzer"]
+    Analyzer --> Diagrams["UML / DFD / ER Diagram Synthesizer"]
+    Diagrams --> Builder["DOCX Template Injector &amp; PDF Builder"]
+    Builder --> Out["Formatted .docx + Print PDF"]
 ```
-Server launches automatically and opens **`http://127.0.0.1:8000`** in your browser.
 
-### Option 2: Docker Container (Production)
+---
+
+## Quick Start
+
+### Option 1: Live Browser Studio
+Open **[https://project-report-generator-theta.vercel.app](https://project-report-generator-theta.vercel.app)**
+
+### Option 2: Local Python Launch
 ```bash
-docker-compose up -d
+git clone https://github.com/mradityasonicse/scholarforge-ai.git
+cd scholarforge-ai
+pip install -r requirements.txt
+python run.py
 ```
-Runs isolated with persistent volumes for `./data` and `./uploads`.
 
-### Option 3: Free Cloud Deployment (Render / Railway)
-- **Render**: Connect your GitHub repository; Render detects `render.yaml` automatically and provisions a free public web service with SSL (`https://your-app.onrender.com`).
-- **Railway / Heroku**: Uses `Procfile` and binds automatically to `$PORT`.
+### Option 3: Docker
+```bash
+docker compose up -d
+```
 
 ---
 
-## 📖 Complete Workflow
+## License
 
-1. **Step 1: College & Team Metadata**: Enter Project Title, Degree, Department, College, Guide Name, and student names with Roll Numbers / USNs.
-2. **Step 2: Code & Repository**: Paste your public GitHub URL and click **"⚡ Auto-Analyze Repo"** to auto-extract the tech stack, README, and project architecture.
-3. **Step 3: University Format or Custom .docx Template**: Choose a standard preset (General B.Tech, VTU, AKTU, BCA/MCA, IEEE) OR upload your college's official `.docx` file!
-4. **Step 4: Diagrams & Screenshots**: Inspect the auto-generated Mermaid Architecture, DFD, Sequence, and ER diagrams. Upload project UI screenshots and assign figure captions.
-5. **Step 5: Synthesize & Prompt Revisions**: Click **"🚀 Generate Production Academic Report"**. Review the live preview paper, and use the bottom AI prompt bar to make revisions on the fly!
-6. **Download**: Click **"📥 Download University .docx"** or **"Print to PDF"**.
+MIT © [Aditya Soni](https://github.com/mradityasonicse)
